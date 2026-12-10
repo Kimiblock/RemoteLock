@@ -1,0 +1,9 @@
+[package]
+name = "remote-lock"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+zbus = { version = "6.6.0", features = ["tokio"] }
