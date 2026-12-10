@@ -6,4 +6,5 @@ edition = "2024"
 [dependencies]
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+toml = { version = "1.2.3", default-features = false, features = ["serde"] }
 zbus = { version = "6.6.0", features = ["tokio"] }
