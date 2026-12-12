@@ -1,5 +1,11 @@
 mod defaults;
 
+mod get;
+
+/**
+	The public struct Config implements get() to obtain a configuration from
+	XDG_CONFIG_HOME/top.kimiblock.RemoteLock/config.toml
+*/
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct Config {
 	pub devices:	Vec<Device>,
