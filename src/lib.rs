@@ -11,3 +11,8 @@ pub mod pref;
 	It also provides several logging functions.
 */
 pub mod logger;
+
+/**
+	The ipc module implements various proxies for contacting remote processes, such as Login1
+*/
+pub mod ipc;
