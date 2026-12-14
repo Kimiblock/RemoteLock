@@ -15,5 +15,21 @@ pub trait User {
 		),
 		
 	)]
-	pub async fn property_display(&self) -> Result<&str, zbus::zvariant::ObjectPath>;
+	pub async fn property_display(&self) -> Result<(&str, zbus::zvariant::ObjectPath), zbus::Error>;
 }
+
+#[zbus::proxy(
+	interface	= "org.freedesktop.login1.Session",
+	default_service	= "org.freedesktop.login1",
+)]
+pub trait Session {
+	/**
+		Lock the session
+	*/
+	#[zbus::proxy(
+		name	= "Lock",
+	)]
+	pub async fn lock(&self) -> Result<(), zbus::Error>;
+}
+
+
