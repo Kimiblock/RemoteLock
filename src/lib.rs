@@ -16,3 +16,8 @@ pub mod logger;
 	The ipc module implements various proxies for contacting remote processes, such as Login1
 */
 pub mod ipc;
+
+/**
+	The monitor module implements device disconnection monitoring using ipc functions and config
+*/
+pub mod monitor;
