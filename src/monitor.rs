@@ -17,10 +17,16 @@ pub enum MonitorError {
 	DisconnectError(zbus::Error),
 }
 
+
+/**
+	This public function monitors for a device.
+	
+	It returns when the monitor is set up.
+*/
 pub async fn monitor_device(
 	device:		crate::pref::config::Device,
 	bus:		zbus::Connection,
-	broadcast:	tokio::sync::broadcast::Sender<DeviceEvent>
+	broadcast:	tokio::sync::broadcast::Sender<DeviceEvent>,
 ) -> Result<(), MonitorError> {
 	/*
 		Device object path is constructed with /org/bluez/adaptor/dev_address
