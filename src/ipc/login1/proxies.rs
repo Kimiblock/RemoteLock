@@ -8,14 +8,14 @@ pub trait User {
 	/**
 		Get a (s, o) encoded tuple that encodes the X11 display name and session object path
 	*/
-	#[zbus::proxy(
+	#[zbus(
 		name	= "Display",
 		property(
 			emits_changed_signal	= "true"
 		),
 		
 	)]
-	pub async fn property_display(&self) -> Result<(&str, zbus::zvariant::ObjectPath), zbus::Error>;
+	fn property_display(&self) -> Result<(String, zbus::OwnedObjectPath), zbus::Error>;
 }
 
 #[zbus::proxy(
@@ -26,10 +26,10 @@ pub trait Session {
 	/**
 		Lock the session
 	*/
-	#[zbus::proxy(
+	#[zbus(
 		name	= "Lock",
 	)]
-	pub async fn lock(&self) -> Result<(), zbus::Error>;
+	async fn lock(&self) -> Result<(), zbus::Error>;
 }
 
 
