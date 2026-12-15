@@ -1,6 +1,6 @@
 impl super::LoggingConfig {
 	#[cfg(debug_assertions)]
-	fn debug(&self, msg: impl std::fmt::Display) {
+	pub fn debug(&self, msg: impl std::fmt::Display) {
 		match self {
 			Self::Colour { pups_day }	=> {
 				if *pups_day {
@@ -23,7 +23,7 @@ impl super::LoggingConfig {
 			}
 		}
 	}
-	fn info(&self, msg: impl std::fmt::Display) {
+	pub fn info(&self, msg: impl std::fmt::Display) {
 		match self {
 			Self::Colour { pups_day }	=> {
 				if *pups_day {
