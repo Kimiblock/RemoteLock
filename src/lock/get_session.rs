@@ -4,7 +4,7 @@
 	The object path may subject to change.
 */
 pub async fn get(
-	bus:	zbus::Connection,
+	bus:	&zbus::Connection,
 ) -> Result<zbus::OwnedObjectPath, zbus::Error> {
 	let proxy = crate::ipc::login1::proxies::UserProxy::new(&bus)
 		.await
