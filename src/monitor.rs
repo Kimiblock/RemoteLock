@@ -89,6 +89,7 @@ pub async fn monitor_device(
 						reason,
 						message:	msg,
 					}
+						.into()
 				).expect("Could not send event");
 			}
 		});
