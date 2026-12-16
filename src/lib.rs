@@ -21,3 +21,8 @@ pub mod ipc;
 	The monitor module implements device disconnection monitoring using ipc functions and config
 */
 pub mod monitor;
+
+/**
+	The lock module is responsible for locking the session
+*/
+pub mod lock;
