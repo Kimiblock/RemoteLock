@@ -8,6 +8,20 @@ pub struct DeviceEvent {
 	message:	String,
 }
 
+impl std::fmt::Display for DeviceEvent {
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		f.write_fmt(
+			format_args!(
+				"Device event: address {}, alias {}, reason: {}, message: {}",
+				self.address,
+				self.alias,
+				self.reason,
+				self.message,
+			)
+		)
+	}
+}
+
 #[derive(thiserror::Error, Debug)]
 pub enum MonitorError {
 	#[error("Could not create a proxy for Bluez daemon: {0}. Please check device address and adaptor.")]
