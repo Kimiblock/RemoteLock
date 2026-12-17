@@ -1,3 +1,3 @@
-mod xdg;
+pub mod xdg;
 
 pub mod config;
