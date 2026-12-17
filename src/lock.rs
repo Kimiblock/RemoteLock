@@ -23,7 +23,7 @@ pub async fn lock_on_event(
 	while let Ok(v) = event_rx.recv().await {
 		#[cfg(debug_assertions)]
 		log_config.debug(
-			format!("Received event: {v:#?}")
+			format!("Received event: {v}")
 		);
 		
 		let session_path = get_session::get(&bus)
