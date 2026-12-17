@@ -1,4 +1,4 @@
-mod get_session;
+pub mod get_session;
 
 #[derive(thiserror::Error, Debug)]
 pub enum LockError {

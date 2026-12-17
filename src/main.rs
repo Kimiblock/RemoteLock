@@ -22,23 +22,37 @@ async fn main() -> Result<(), remote_lock::errors::MainError> {
 		.map_err(MainError::SystemBusConnect)
 		?;
 		
-	let logger = remote_lock::logger::LoggingConfig::default();
+	let logger = std::sync::Arc::new(remote_lock::logger::LoggingConfig::default());
 	
-	let (tx, rx) = tokio::sync::broadcast::channel(1);
+	let (lock_tx, lock_rx) = tokio::sync::broadcast::channel(1);
 	
 	let mut monitor_workingset = tokio::task::JoinSet::new();
 	
+	let mut devices = vec![];
+	
 	for device in config.devices {
+		let device = std::sync::Arc::new(device);
+		
+		devices.push(device.clone());
+	
 		monitor_workingset.spawn(
 			remote_lock::monitor::monitor_device(
 				device,
 				system_bus.clone(),
-				tx.clone(),
+				lock_tx.clone(),
 			)
 		);
 	};
 	
-	remote_lock::lock::lock_on_event(system_bus, rx, &logger)
+	tokio::spawn(
+		remote_lock::monitor::connect::connect_on_unlock(
+			devices,
+			system_bus.clone(),
+			logger.clone(),
+		)
+	);
+	
+	remote_lock::lock::lock_on_event(system_bus, lock_rx, &logger)
 		.await
 		.map_err(MainError::Lock)
 		?;
