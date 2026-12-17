@@ -1,5 +1,10 @@
 mod disconnected;
 
+/**
+	The connect module implements connect-on-unlock
+*/
+pub mod connect;
+
 #[derive(Debug)]
 pub struct DeviceEvent {
 	address:	String,
@@ -31,22 +36,14 @@ pub enum MonitorError {
 	DisconnectError(zbus::Error),
 }
 
-
 /**
-	This public function monitors for a device.
+	Device object path is constructed with /org/bluez/adaptor/dev_address
 	
-	It returns when the monitor is set up.
+	address is device address with ":" replaced by "_" and in all caps
 */
-pub async fn monitor_device(
-	device:		crate::pref::config::Device,
-	bus:		zbus::Connection,
-	broadcast:	tokio::sync::broadcast::Sender<std::sync::Arc<DeviceEvent>>,
-) -> Result<(), MonitorError> {
-	/*
-		Device object path is constructed with /org/bluez/adaptor/dev_address
-		
-		address is device address with ":" replaced by "_" and in all caps
-	*/
+pub fn device_path_from_config(
+	device:		&crate::pref::config::Device,
+) -> String {
 	let device_path = {
 		let mut address = String::from("/org/bluez/");
 		address.push_str(&device.adaptor);
@@ -61,9 +58,21 @@ pub async fn monitor_device(
 		);
 		address
 	};
+	
+	device_path
+}
 
-
-	let proxy = crate::ipc::bluez::proxies::Device1Proxy::new(&bus, device_path)
+/**
+	This public function monitors for a device.
+	
+	It returns when the monitor is set up.
+*/
+pub async fn monitor_device(
+	device:		std::sync::Arc<crate::pref::config::Device>,
+	bus:		zbus::Connection,
+	broadcast:	tokio::sync::broadcast::Sender<std::sync::Arc<DeviceEvent>>,
+) -> Result<(), MonitorError> {
+	let proxy = crate::ipc::bluez::proxies::Device1Proxy::new(&bus, device_path_from_config(&device))
 		.await
 		.map_err(MonitorError::BluezProxy)
 		?;
