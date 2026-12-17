@@ -36,6 +36,7 @@ pub struct Device {
 	/**
 		Configure events to trigger the action
 	*/
+	#[serde(default)]
 	pub event:	OnEvent,
 }
 
