@@ -30,6 +30,15 @@ pub trait Session {
 		name	= "Lock",
 	)]
 	async fn lock(&self) -> Result<(), zbus::Error>;
+	
+	/**
+		Signal triggers when the session unlocks
+	*/
+	#[zbus(
+		name	= "Unlock",
+		signal,
+	)]
+	async fn unlock_signal(&self) -> Result<(), zbus::Error>;
 }
 
 

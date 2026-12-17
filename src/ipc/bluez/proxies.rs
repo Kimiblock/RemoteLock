@@ -24,4 +24,12 @@ pub trait Device1 {
 		Possible reasons: https://hadess.github.io/bluez/org.bluez.Device.html
 	*/
 	async fn device_disconnected(&self) -> Result<(String, String), zbus::Error>;
+	
+	#[zbus(
+		name	= "Connect",
+	)]
+	/**
+		Connect to the device
+	*/
+	async fn connect_device(&self) -> Result<(), zbus::Error>;
 }
