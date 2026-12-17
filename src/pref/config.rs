@@ -2,6 +2,8 @@ mod defaults;
 
 mod get;
 
+pub use get::ConfigError;
+
 /**
 	The public struct Config implements get() to obtain a configuration from
 	XDG_CONFIG_HOME/top.kimiblock.RemoteLock/config.toml
