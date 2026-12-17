@@ -36,6 +36,7 @@ pub struct Device {
 	/**
 		Configure events to trigger the action
 	*/
+	#[serde(default)]
 	pub event:	OnEvent,
 }
 
@@ -45,6 +46,7 @@ pub struct Device {
 	Disconnected is enabled by default
 */
 #[derive(serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct OnEvent {
 	#[serde(default = "defaults::default_true")]
 	pub on_disconnect:	bool
