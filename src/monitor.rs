@@ -26,7 +26,7 @@ pub enum MonitorError {
 pub async fn monitor_device(
 	device:		crate::pref::config::Device,
 	bus:		zbus::Connection,
-	broadcast:	tokio::sync::broadcast::Sender<DeviceEvent>,
+	broadcast:	tokio::sync::broadcast::Sender<std::sync::Arc<DeviceEvent>>,
 ) -> Result<(), MonitorError> {
 	/*
 		Device object path is constructed with /org/bluez/adaptor/dev_address
@@ -89,6 +89,7 @@ pub async fn monitor_device(
 						reason,
 						message:	msg,
 					}
+						.into()
 				).expect("Could not send event");
 			}
 		});
